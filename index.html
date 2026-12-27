@@ -1,0 +1,46 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trafo Tahmin</title><meta name="theme-color" content="#1f3a3d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e6ebe8;--panel:#fbfcfb;--ink:#152527;--mute:#4a5d5e;--tank:#1f3a3d;--on:#fff;--copper:#9a4a1c;--line:#b7c4c0;--err:#a1231b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d1f;--panel:#182b2e;--ink:#eaf1ee;--mute:#a9bdb9;--tank:#a8d0c6;--on:#0f1d1f;--copper:#eea06a;--line:#38525a;--err:#ff9f95}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Barlow,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:46rem;margin:auto;padding:clamp(1rem,4vw,2rem);display:grid;gap:1rem}
+header{display:flex;gap:1rem;align-items:center}header svg{width:4rem;flex:none;color:var(--tank)}
+h1,h2,.big{font-family:"Barlow Semi Condensed","Segoe UI",sans-serif;margin:0;line-height:1.15}h1{font-size:clamp(1.8rem,7vw,2.6rem)}p{margin:.25rem 0;color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tank);border-radius:4px;padding:1rem;min-width:0}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input,select,button{font:inherit;color:inherit;max-width:100%}select{width:100%;padding:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:1rem}
+input[type=file]{width:100%;padding:.8rem;border:2px dashed var(--line);border-radius:4px;margin-bottom:1rem}
+button{padding:.7rem 1.2rem;border:2px solid var(--tank);border-radius:4px;background:var(--tank);color:var(--on);font-weight:600;cursor:pointer}
+button:hover:enabled{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+#msg{color:var(--err);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;margin:.5rem 0 1rem}.big{font-size:2rem;color:var(--copper)}
+#chart{width:100%;height:auto}#chart rect{fill:var(--copper)}#chart text{fill:var(--mute);font-size:11px}
+.scroll{max-height:20rem;overflow:auto;margin:1rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.35rem;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><main>
+<header>
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Elektrik trafosu"><path d="M20 20V8M32 20V8M44 20V8M16 11h8M16 15h8M28 11h8M28 15h8M40 11h8M40 15h8"/><rect x="12" y="20" width="40" height="34" rx="2"/><path d="M12 26H5v22h7M52 26h7v22h-7M20 28v18M28 28v18M36 28v18M44 28v18M16 54v6M48 54v6"/></svg>
+<div><h1>Trafo Tahmin</h1><p>Saatlik tüketim dosyanı seç, sonraki günün tahminini al. Veri cihazından çıkmaz.</p></div>
+</header>
+<section aria-label="Veri seçimi">
+<label for="file">Tüketim dosyası (CSV)</label><input id="file" type="file" accept=".csv,text/csv,text/comma-separated-values">
+<label for="lag">Tahmin yöntemi</label><select id="lag"><option value="1">Önceki günün aynı saati</option><option value="7">Geçen haftanın aynı saati (en az 8 gün)</option></select>
+<button id="run" disabled>Tahmin et</button>
+<p id="msg" role="alert"></p>
+<p id="empty">Henüz dosya seçilmedi. Gerekli sütunlar: TarihSaat (2026-12-19 13:00) ve TuketimMWh.</p>
+</section>
+<section id="out" hidden aria-live="polite">
+<h2 id="day"></h2>
+<div class="stats"><div><div class="big" id="total"></div>toplam MWh</div><div><div class="big" id="mape"></div>MAPE</div><div><div class="big" id="wape"></div>WAPE</div></div>
+<p id="note"></p>
+<svg id="chart" viewBox="0 0 480 170" role="img" aria-label="Saatlik tahmin grafiği, değerler aşağıdaki tabloda"></svg>
+<div class="scroll" tabindex="0" role="region" aria-label="Saatlik tahmin tablosu"><table><thead><tr><th>Saat</th><th>Tahmin (MWh)</th></tr></thead><tbody id="body"></tbody></table></div>
+<button id="save">Tahmini CSV indir</button>
+</section>
+</main><script src="core.js"></script><script src="app.js"></script></body></html>
