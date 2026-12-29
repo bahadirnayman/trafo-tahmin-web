@@ -1,24 +1,22 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trafo Tahmin</title><style>
-:root{color-scheme:light dark;--bg:#eef1f4;--p:#fff;--i:#142433;--m:#566675;--l:#d5dde4;--a:#1f5fbf;--f:#c62f22;--f2:#8a3fb0;--g:#c9d1d8}
-@media(prefers-color-scheme:dark){:root{--bg:#0e161d;--p:#17232d;--i:#e8eef3;--m:#a3b3c1;--l:#2d3e4d;--a:#7db0ff;--f:#ff8275;--f2:#d99cff;--g:#3a4a58}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--i);font:1rem/1.45 "Segoe UI",system-ui,sans-serif}main{max-width:70rem;margin:auto;padding:1rem}
-h1,h2{margin:0 0 .25rem}p{color:var(--m);margin:.25rem 0}header{display:flex;gap:1rem;align-items:center}header svg{width:3.5rem;flex:none;color:var(--a)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:1rem 0}
-section,.card{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:1rem;min-width:0}section{margin-bottom:1rem}
-button,select,input{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
-button.card{text-align:left}button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}button[aria-pressed=false]:not(.card){opacity:.45}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-svg.g{width:100%;height:auto;display:block;touch-action:pan-y}svg text{fill:var(--m);font-size:12px}.tip{min-height:1.5em;font-size:.9rem}
-.scroll{overflow:auto;max-height:24rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.3rem .5rem;border-bottom:1px solid var(--l);white-space:nowrap}td:first-child,th:first-child{text-align:left}
-</style></head><body><main>
-<header><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Elektrik trafosu"><path d="M20 20V8M32 20V8M44 20V8M16 12h8M28 12h8M40 12h8M12 20h40v34H12zM12 26H5v22h7M52 26h7v22h-7M20 28v18M28 28v18M36 28v18M44 28v18M16 54v6M48 54v6"/></svg><div><h1>Trafo Tahmin</h1><p>Türkiye elektrik tüketimi: 2016–2025 gerçekleşen, 2026–2027 tahmin</p></div></header>
-<p id="status" role="status">Veritabanı yükleniyor…</p><div id="app" hidden>
-<div class="cards" id="kpi"></div><div class="cards" id="cards"></div>
-<section><h2>Yılların karşılaştırması</h2><p>7 günlük hareketli ortalama. Kesikli çizgiler tahmin. Yılı açıp kapatmak için tıkla.</p><div id="legend"></div><div id="years"></div></section>
-<section><h2>24 aylık tahmin</h2><p>Günlük ortalama (MWh). Gölge alan: geçmiş testlerde hataların yaklaşık %80’inin kaldığı aralık; uzak tarihlerde gerçek hata daha büyük olabilir.</p><div id="long"></div></section>
-<section><h2>Aylık toplam tahmin</h2><div id="months"></div></section>
-<section><h2>Doğruluk testi</h2><p>Her yıl, yalnızca önceki yılların verisiyle tahmin edildi.</p><div id="acc"></div><label>Grafikteki yıl <select id="ty"></select></label><div id="test"></div></section>
-<section><h2>2027 gün içi profil</h2><p>Mevsimlere göre ortalama saatlik tüketim (MWh).</p><div id="profile"></div></section>
-<section><h2>Bir günün saatlik tahmini</h2><label>Gün <input type="date" id="day" min="2026-01-01" max="2027-12-31" value="2027-01-15"></label> <button id="csv">Tüm tahmini CSV indir</button><div id="hours"></div></section>
-</div><p>Kaynak: EPİAŞ Şeffaflık Platformu (veri sahibi TEİAŞ). Sıcaklık: Weather data by Open-Meteo.com (CC BY 4.0).</p>
-</main><script src="sql-wasm.js"></script><script src="app.js"></script></body></html>
+:root{color-scheme:light dark;--bg:#f2f4f5;--p:#fff;--i:#14252b;--m:#566a70;--l:#dde3e5;--a:#12665a;--f:#c2571a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f171a;--p:#172327;--i:#e9eff0;--m:#9fb1b5;--l:#2b3b40;--a:#5cc4ae;--f:#f4a066;--on:#0f171a}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--i);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+.w{max-width:75rem;margin:auto;padding:0 1rem}header{background:var(--p);border-bottom:1px solid var(--l)}
+.brand{display:flex;align-items:center;gap:.75rem;padding-top:.75rem;font-size:1.35rem;font-weight:700}.brand svg{width:2.5rem;color:var(--a)}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.5rem}nav a{padding:.6rem 0;color:var(--m);text-decoration:none;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--i);border-color:var(--a);font-weight:600}
+h1{font-size:1.6rem;margin:1.5rem 0 .25rem}h2{font-size:1.05rem;margin:0 0 .5rem}p{margin:0 0 .75rem;color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1rem;margin:1rem 0}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:1.25rem;min-width:0}.kpi b{display:block;font-size:1.7rem}.kpi span,.kpi small{color:var(--m)}
+input,select,button{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:8px;padding:.45rem .8rem}button{cursor:pointer}button:hover{border-color:var(--a)}:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}svg.g{display:block;width:100%;overflow:visible;touch-action:pan-y}svg text{fill:var(--m);font-size:12px}
+.leg{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.9rem}.leg i{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:2px}.tip{font-size:.9rem;min-height:3em;margin:.5rem 0 0}
+.scroll{overflow:auto;max-height:22rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.35rem .5rem;text-align:right;border-bottom:1px solid var(--l)}th:first-child,td:first-child{text-align:left}
+footer{font-size:.85rem;color:var(--m);padding-block:1rem 2rem}
+</style></head><body>
+<header><div class="w"><div class="brand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M20 20V8M32 20V8M44 20V8M16 13h8M28 13h8M40 13h8M12 20h40v34H12zM12 26H5v22h7M52 26h7v22h-7M22 28v18M32 28v18M42 28v18M18 54v7M46 54v7"/></svg>Trafo Tahmin</div>
+<nav aria-label="Ana menü"><a href="#genel">Genel bakış</a><a href="#saatlik">24 saatlik tahmin</a><a href="#aylik">Aylık</a><a href="#dogruluk">Doğruluk</a><a href="#harita">Harita</a><a href="#bilgi">Trafo ve veri</a></nav></div></header>
+<main class="w"><p id="status" role="status">Veriler yükleniyor…</p><div id="page"></div></main>
+<footer class="w">Tüketim: EPİAŞ Şeffaflık Platformu (veri sahibi TEİAŞ). Sıcaklık: Weather data by Open-Meteo.com (CC BY 4.0). İl tüketimi: TÜİK 2024. Sınırlar: Natural Earth. Deneme çalışmasıdır, resmi tahmin değildir.</footer>
+<script src="sql-wasm.js"></script><script src="app.js"></script></body></html>
